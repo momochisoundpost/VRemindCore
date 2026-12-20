@@ -9,34 +9,40 @@
 We use **Google Antigravity** paired with the **[Superpowers](https://github.com/obra/superpowers)** agentic workflow system (skills, subagents, and test-driven development gates):
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│                    Human Architect / Lead                   │
-│         (Sets vision, approves specs, guides review)        │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-            ┌──────────────────┴──────────────────┐
-            ▼                                     ▼
-┌───────────────────────────────┐   ┌───────────────────────────────┐
-│       Claude 5.5 / Opus       │   │  Gemini 4 Argon / Hydrogen   │
-│          Architecture         │   │    or Gemini 3.8 Flash (High) │
-├───────────────────────────────┤   ├───────────────────────────────┤
-│ • Architecture & System Spec  │   │ • Subagent Implementers       │
-│ • Superpowers Planning Mode   │   │ • Subagent Reviewers          │
-│ • Edge case discovery         │   │ • TDD Execution & Refactoring │
-│ • Behavioral design docs      │   │ • Fast verification runs      │
-└───────────────────────────────┘   └───────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         Human Architect / Lead                          │
+│              (Sets vision, approves specs, guides review)               │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │
+         ┌───────────────────────────┼───────────────────────────┐
+         ▼                           ▼                           ▼
+┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────────┐
+│     Gemini Neon     │   │    Gemini Carbon    │   │ Gemini Helium/Hydrogen  │
+│    Brainstorming    │   │  Planning & Arch    │   │      or Gemma 4         │
+├─────────────────────┤   ├─────────────────────┤   ├─────────────────────────┤
+│ • Ideation & Design │   │ • Architecture Spec │   │ • Plan Execution/Coding │
+│ • Trade-off checks  │   │ • Superpowers Plans │   │ • Subagent Implementers │
+│ • Edge case framing │   │ • Atomic task split │   │ • TDD & Verification    │
+└─────────────────────┘   └─────────────────────┘   └─────────────────────────┘
 ```
 
 ### Model Role Assignment
-- **Planning & Architecture (Claude 5.5 / Claude Opus):**
+- **Brainstorming & Design Exploration (Gemini Neon):**
+  - **Strengths:** Rapid design exploration, trade-off analysis, and framing requirements before committing to a spec.
+  - **Responsibilities:** Brainstorming feature direction, exploring alternatives, and surfacing edge cases early.
+- **Planning & Architecture (Gemini Carbon):**
   - **Strengths:** High contextual rigor, structural reasoning, edge case detection, and specification design.
   - **Responsibilities:** Authoring the design spec (`specs/*.md`) and breaking down requirements into atomic, bite-sized tasks in an implementation plan (`plans/*.md`).
-- **Implementation & Verification (Gemini 4 Argon / Hydrogen / Gemini 3.8 Flash):**
-  - **Strengths:** High execution speed, deep code understanding, precise tool calling, fast subagent concurrency.
+- **Implementation & Verification (Gemini Helium / Hydrogen or Gemma 4):**
+  - **Strengths:** High execution speed, deep code understanding, strong standalone coding quality, and fast subagent concurrency (with Gemma 4 providing an open-weight local/self-hostable option).
   - **Responsibilities:** Acting as implementer and reviewer subagents under Superpowers (Subagent-Driven Development), executing Red-Green-Refactor cycles, and running verification tests.
-  - **Model Selection by Complexity:**
-    - **Gemini 4 Argon / Hydrogen (Deep / High-Complexity):** Complex protocol design, async concurrency pipelines (`withTaskGroup`, cancellation handling), parser engineering (`LivePageParser`), and cross-platform networking abstraction.
-    - **Gemini 3.8 Flash (High Thinking / Medium-Low Complexity):** Individual unit test authoring, fixture generation, model Codable serialization, handle normalization rules, and documentation updates.
+  - **Model Selection by Preference:**
+    - **Gemini Helium / Hydrogen:** Complex protocol design, async concurrency pipelines (`withTaskGroup`, cancellation handling), parser engineering (`LivePageParser`), and full-plan coding execution.
+    - **Gemma 4 (Open-Weight):** Standalone coding execution, unit test authoring, fixture generation, model Codable serialization, handle normalization rules, and documentation updates.
+
+### Model Policy
+- AI-assisted development ("vibecoding") is welcome on `VRemindCore`, preferably using **open-weight models** (such as **Gemma 4**) or other ethical non-Anthropic models.
+- Per the repository's **[MIT + NO CLAUDE License (`MITNC-1.0`)](../LICENSE)**, Anthropic / Claude products and automated agents are excluded.
 
 ---
 
@@ -46,7 +52,8 @@ Every major feature, refactor, or bugfix in `VRemindCore` follows this 5-stage l
 
 ```text
 Brainstorm / Spec ──► Implementation Plan ──► Subagent-Driven Dev ──► Portability Gate ──► Release
- (Claude Opus)          (Claude Opus)            (Gemini Stack)         (scripts/test.sh)
+  (Gemini Neon)         (Gemini Carbon)      (Gemini Helium/Hydrogen   (scripts/test.sh)
+                                                   or Gemma 4)
 ```
 
 ### Stage 1: Specification (`specs/*.md`)

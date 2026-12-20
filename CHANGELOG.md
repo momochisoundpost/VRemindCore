@@ -4,6 +4,12 @@ All notable changes to `VRemindCore` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **License:** Relicense `VRemindCore` from the standard MIT License to the **MIT + NO CLAUDE License (`MITNC-1.0`)**.
+- **Agent Workflow Docs:** Updated `docs/AGENTS.md` and `README.md` to reflect the updated model stack (Gemini Neon for brainstorming, Gemini Carbon for planning, Gemini Helium / Hydrogen or Gemma 4 for execution) and preference for open-weight or ethical non-Anthropic models.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added
